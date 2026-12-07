@@ -47,18 +47,8 @@ For development, `bun run dev` starts the same local services with hot reload. F
 
 ## System design
 
-```mermaid
-flowchart LR
-    B[Browser] -->|Session and interview commands| W[Next.js app]
-    B <-->|WebRTC audio| V[Vapi]
-    W -->|Create web call| V
-    V -->|Authenticated callbacks via ngrok| R[Local voice relay]
-    R --> W
-    W -->|Save turns and schedule reports| P[(PostgreSQL)]
-    W -->|Assess an answer| G[Groq]
-    J[Node.js report worker] <--> P
-    J -->|Assess completed interview| G
-```
+<img width="1807" height="481" alt="Screenshot 2026-12-07 190033" src="https://github.com/user-attachments/assets/b210f9eb-a8a1-4be5-90c7-2c6718dbb29b" />
+
 
 **Interview turns.** Next.js, React and TypeScript serve the dashboard, interview room and report. Better Auth uses Drizzle and PostgreSQL for account sessions. When a candidate answers, the server saves the turn with its question ID and interview version. A request key prevents duplicate submissions. For voice, Vapi handles audio and transcription. The local relay exposes only the two authenticated endpoints for conversation and call events.
 
