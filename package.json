@@ -1,31 +1,50 @@
 {
   "name": "mockpal",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node --import tsx scripts/local.ts --dev",
+    "start:text": "node --import tsx scripts/local.ts --text",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "node --import tsx scripts/local.ts",
+    "start:voice": "node --import tsx scripts/local.ts --voice",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "e2e": "playwright test",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "worker": "tsx scripts/worker.ts",
+    "eval": "python eval/compare.py"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
-    "@vapi-ai/web": "^2.5.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@next/env": "^16.5.0",
+    "@vapi-ai/web": "^3.1.1",
     "bcryptjs": "^3.0.3",
-    "jose": "^6.2.3",
-    "next": "16.2.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^0.577.0",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.9",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^20.19.43",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "zod": "4.6.7",
+    "baseline-browser-mapping": "2.11.42"
   }
 }

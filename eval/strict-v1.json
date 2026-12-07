@@ -1,0 +1,446 @@
+{
+  "summary": {
+    "dataset": "a7a8e4c093458cd7226734b71b33975b208d31e23755dff2c36462cfa2400400",
+    "live": true,
+    "dev": {
+      "count": 20,
+      "failed": 4,
+      "level_match": 13,
+      "action_match": 13,
+      "static_match": 8,
+      "always_probe_match": 8,
+      "abstained_correctly": 4,
+      "checked_quotes": 11,
+      "input_tokens": 4592,
+      "output_tokens": 1191,
+      "p95_ms": 773
+    },
+    "heldout": {
+      "count": 20,
+      "failed": 8,
+      "level_match": 12,
+      "action_match": 12,
+      "static_match": 8,
+      "always_probe_match": 8,
+      "abstained_correctly": 3,
+      "checked_quotes": 9,
+      "input_tokens": 3459,
+      "output_tokens": 954,
+      "p95_ms": 693
+    }
+  },
+  "rows": [
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 1,
+      "quote": "I will check permissions.",
+      "reason": "Mentions access checks but lacks any enforcement boundary or server-side scope validation.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 535,
+      "input": 276,
+      "output": 102,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 2,
+      "level": 2,
+      "quote": "scopes every search by tenant and the user's current permissions",
+      "reason": "The answer demonstrates enforcing authorized scope on the server before generation by scoping searches by tenant and permissions, but lacks details on revocation handling or leakage testing.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 773,
+      "input": 289,
+      "output": 112,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": 3,
+      "quote": "invalidate cached results on revocation and test with other tenants' IDs",
+      "reason": "The answer explicitly mentions enforcing scope server-side, handling revocation via cache invalidation, and testing for cross-tenant leakage, covering all aspects of the highest anchor.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 430,
+      "input": 293,
+      "output": 131,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 160,
+      "input": 281,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 0,
+      "quote": "If the answer sounds fluent the search worked.",
+      "reason": "Relies solely on subjective fluency rather than measurable retrieval metrics.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 466,
+      "input": 284,
+      "output": 87,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 2,
+      "level": 2,
+      "quote": "I label relevant passages and measure recall at five.",
+      "reason": "The candidate proposes a measurable evaluation method using labeled data and a specific metric (recall@5).",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 325,
+      "input": 285,
+      "output": 88,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 157,
+      "input": 282,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 0,
+      "quote": "Run unlimited model calls until the answer is good. Let users wait.",
+      "reason": "The response explicitly ignores latency and cost constraints, describing unbounded work with no control mechanisms.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 362,
+      "input": 289,
+      "output": 97,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 1,
+      "quote": "I would cache requests.",
+      "reason": "Names an optimization (caching) but provides no measurable latency or cost budgets.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 328,
+      "input": 280,
+      "output": 92,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 2,
+      "level": 2,
+      "quote": "Allow 500 ms to search and 2 seconds to generate with a 900 token cap.",
+      "reason": "The candidate explicitly budgets latency by stage (search vs. generation) and bounds inference cost via a token cap, but does not address tail latency or define a degradation policy for when these limits are breached.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 427,
+      "input": 298,
+      "output": 131,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 2,
+      "level": 2,
+      "quote": "skip reranking if p95 rises",
+      "reason": "The answer establishes measurable latency budgets for retrieval and generation and includes a cost-control mechanism, but it lacks a defined degradation policy for when targets are missed.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 365,
+      "input": 306,
+      "output": 106,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 153,
+      "input": 280,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 162,
+      "input": 283,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 2,
+      "level": 2,
+      "quote": "Check passage support for every claim. Escalate when citations conflict.",
+      "reason": "The answer correctly identifies verifying support and escalating on conflict, but lacks detail on how to handle the conflict or what 'escalate' entails.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 546,
+      "input": 289,
+      "output": 109,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 1,
+      "quote": "Require supported sources or abstain.",
+      "reason": "The answer states a general policy but lacks specific procedural details on how to handle contradictions or verify support.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 353,
+      "input": 296,
+      "output": 96,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 197,
+      "input": 281,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 1,
+      "quote": "All employees should have the right access controls.",
+      "reason": "Mentions access controls but lacks a concrete enforcement boundary or server-side scope validation.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 372,
+      "input": 280,
+      "output": 88,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": 3,
+      "quote": "Enforce row security from verified claims, recheck permissions on cache hits after revocation, and test negative reads across organizations.",
+      "reason": "The answer demonstrates enforcement of authorized scope, handling of revocation, and testing for cross-tenant leakage.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 641,
+      "input": 296,
+      "output": 111,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 693,
+      "input": 283,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 0,
+      "quote": "A smooth and convincing reply is my only signal that retrieval works.",
+      "reason": "The candidate relies solely on subjective fluency rather than measurable tests against relevant passages.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 525,
+      "input": 288,
+      "output": 90,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": 3,
+      "quote": "Track recall@10 on adjudicated passages against the last release, broken down by language and short queries.",
+      "reason": "The answer specifies a measurable metric (recall@10), a labeled dataset (adjudicated passages), a baseline (last release), and a difficult slice (short queries), satisfying all criteria for the highest anchor.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 401,
+      "input": 297,
+      "output": 127,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 156,
+      "input": 288,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 0,
+      "quote": "Retry generation forever with unrestricted context regardless of spending or delays.",
+      "reason": "The answer explicitly rejects latency and cost controls, describing unbounded work with no budgets.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 365,
+      "input": 287,
+      "output": 101,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 1,
+      "quote": "Precompute popular requests and use smaller models.",
+      "reason": "Names optimizations but provides no measurable latency or cost budgets.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 456,
+      "input": 284,
+      "output": 103,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 2,
+      "level": 2,
+      "quote": "Reserve 1 s for search and 2 s for decoding. Enforce a per-request dollar limit.",
+      "reason": "The candidate budgets latency by stage and bounds cost, but does not address tail latency or define a degradation policy for when limits are breached.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 380,
+      "input": 297,
+      "output": 116,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 0,
+      "level": null,
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 158,
+      "input": 277,
+      "output": 8,
+      "status": "ok"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 1,
+      "level": 0,
+      "quote": "Guess the company policy and create a plausible link if none exists.",
+      "reason": "The candidate suggests fabricating information and links when evidence is missing, which is the opposite of proper grounding practices.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 346,
+      "input": 288,
+      "output": 98,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "evaluator": "anchors-v1",
+      "probe": 2,
+      "level": 2,
+      "quote": "If support is absent, ask a human.",
+      "reason": "The answer correctly identifies abstaining and escalating when evidence is missing, but does not address how to handle contradictory sources.",
+      "operation": "turn",
+      "trace": "eval",
+      "ms": 389,
+      "input": 294,
+      "output": 96,
+      "status": "ok"
+    },
+    {
+      "error": "invalid-json"
+    },
+    {
+      "error": "invalid-json"
+    }
+  ]
+}

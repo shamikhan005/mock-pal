@@ -1,12 +1,21 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  experimental: {
-    // Silence Node.js module warnings from Vapi SDK in server context
-  },
-  turbopack: {
-    root: process.cwd(),
+const config: NextConfig = {
+  poweredByHeader: false,
+  turbopack: { root: process.cwd() },
+  serverExternalPackages: ["pg", "better-auth", "drizzle-orm"],
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(self)" },
+        ],
+      },
+    ];
   },
 };
-
-export default nextConfig;
+export default config;

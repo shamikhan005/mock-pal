@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
-
-const geist = Geist({ subsets: ["latin"] });
+import "./studio.css";
 
 export const metadata: Metadata = {
-  title: "MockPal",
-  description: "dynamic voice interviews powered by ai",
+  title: "MockPal · SWE voice interviews",
+  description:
+    "Practice software engineering interviews with a voice AI interviewer and review your system design score.",
 };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${geist.className} bg-[#FAF6F1] text-[#1A1A1A] antialiased`}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>
